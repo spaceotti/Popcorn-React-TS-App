@@ -5,12 +5,18 @@ type SummaryProps = {
 };
 
 const Summary = ({ watched }: SummaryProps) => {
-  const average = (arr: number[]): number =>
-    arr.reduce((acc, cur, _, arr) => acc + cur / arr.length, 0);
+  if (watched.length === 0) return null;
 
-  const avgImdbRating = average(watched.map((movie) => movie.imdbRating));
-  const avgUserRating = average(watched.map((movie) => movie.userRating));
-  const avgRuntime = average(watched.map((movie) => movie.runtime));
+  const average = (arr: (number | null | undefined)[]): number => {
+    const filtered = arr.filter((n): n is number => n != null); // filter null & undefined
+    if (filtered.length === 0) return 0;
+    const sum = filtered.reduce((acc, cur) => acc + cur, 0);
+    return +(sum / filtered.length).toFixed(1);
+  };
+
+  const avgImdbRating = average(watched.map((m) => m.imdbRating));
+  const avgUserRating = average(watched.map((m) => m.userRating));
+  const avgRuntime = average(watched.map((m) => m.runtime));
 
   return (
     <div className="summary">

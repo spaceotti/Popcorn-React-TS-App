@@ -21,6 +21,7 @@ export default defineConfig([
     },
     rules: {
       "no-shadow-restricted-names": "error",
+      "no-console": "warn",
     },
   },
 ]);

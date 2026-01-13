@@ -17,6 +17,7 @@ type StarRatingProps = {
   size?: number;
   messages?: string[];
   defaultRating?: number;
+  onSetRating: (rating: number) => void;
 };
 
 export default function StarRating({
@@ -25,6 +26,7 @@ export default function StarRating({
   size = 48,
   messages = [],
   defaultRating = 0,
+  onSetRating,
 }: StarRatingProps) {
   const [rating, setRating] = useState(defaultRating);
   const [tempRating, setTempRating] = useState(0);
@@ -36,6 +38,7 @@ export default function StarRating({
 
   function handleRating(rating: number) {
     setRating(rating);
+    onSetRating(rating);
   }
 
   const textStyle = {

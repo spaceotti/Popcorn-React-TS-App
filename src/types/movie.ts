@@ -6,7 +6,8 @@ export type Movie = {
 };
 
 export type WatchedMovie = Movie & {
-  runtime: number;
+  runtime: number | null;
   imdbRating: number;
-  userRating: number;
+  userRating?: number;
+  countRatingDecisions: number;
 };

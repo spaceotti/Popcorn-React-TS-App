@@ -2,9 +2,13 @@ import type { WatchedMovie } from "../types/movie";
 
 type WatchedMovieFilmProps = {
   movie: WatchedMovie;
+  onDeleteWatched: (id: string) => void;
 };
 
-const WatchedMovieFilm = ({ movie }: WatchedMovieFilmProps) => {
+const WatchedMovieFilm = ({
+  movie,
+  onDeleteWatched,
+}: WatchedMovieFilmProps) => {
   return (
     <li>
       <img src={movie.poster} alt={`${movie.title} poster`} />
@@ -22,6 +26,12 @@ const WatchedMovieFilm = ({ movie }: WatchedMovieFilmProps) => {
           <span>⏳</span>
           <span>{movie.runtime} min</span>
         </p>
+        <button
+          className="btn-delete"
+          onClick={() => onDeleteWatched(movie.id)}
+        >
+          X
+        </button>
       </div>
     </li>
   );
